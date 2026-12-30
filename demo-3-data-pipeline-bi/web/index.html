@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>电迹 · 设备运行看板</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="currentColor"/>
+      <path d="M6 20h6l5-12 2 20 5-12h6" stroke="white" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <strong>电迹</strong><span class="product">站点能耗监测</span>
+    <span class="mode">本地模拟数据</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>设备运行看板</h1><p id="period">正在读取台账…</p></div>
+    <div class="actions">
+      <input id="file" type="file" accept=".csv,text/csv" hidden>
+      <button id="upload"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>上传 CSV</button>
+      <button id="sample" class="primary"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg>导入示例 CSV</button>
+    </div>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <section id="metrics" aria-label="全量统计"></section>
+  <section class="charts" aria-label="台账分析">
+    <article><h2>每日用电量 <small>kWh</small></h2><div id="energy"></div></article>
+    <article><h2>状态分布</h2><div id="distribution"></div></article>
+    <article><h2>站点用电排行 <small>kWh</small></h2><div id="ranking"></div></article>
+  </section>
+  <section id="report" aria-live="polite" hidden>
+    <button id="dismiss" aria-label="关闭导入结果">×</button>
+    <div id="result"></div><div id="issues"></div>
+  </section>
+  <section class="ledger">
+    <div class="toolbar">
+      <h2>设备明细</h2>
+      <div id="filters" role="group" aria-label="按状态筛选">
+        <button data-status="" aria-pressed="true">全部</button>
+        <button data-status="normal">正常</button>
+        <button data-status="alert">告警</button>
+        <button data-status="offline">离线</button>
+      </div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="search" type="search" aria-label="搜索站点、设备或日期" placeholder="搜索站点、设备或日期">
+      </label>
+      <a id="export" href="/api/export.csv" download><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>导出 CSV</a>
+    </div>
+    <table>
+      <thead><tr><th>设备编号</th><th>所属站点</th><th>采集日期</th><th>温度 (°C)</th><th>用电量 (kWh)</th><th>运行状态</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" hidden>没有符合条件的记录，请切换状态或清空搜索框。</p>
+    <div class="pager"><span id="total"></span><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+  </section>
+</main>
+</body>
+</html>

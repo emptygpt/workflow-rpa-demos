@@ -1,0 +1,167 @@
+* { box-sizing: border-box }
+:root {
+  --blue: #285bec;
+  --ink: #152943;
+  --muted: #5d7088;
+  --line: #e1e7ef;
+  --normal: #0ba68c;
+  --alert: #ed702a;
+  --offline: #8595ad;
+}
+body {
+  margin: 0;
+  background: #f4f7fb;
+  color: var(--ink);
+  font: 14px/1.5 Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+[hidden] { display: none !important }
+.wrap { width: min(1240px, 92%); margin: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.mast, .actions, .intro, .toolbar, .pager, .search, button, #export, .legend {
+  display: flex; align-items: center; gap: 10px;
+}
+.mast { height: 65px }
+.logo { color: var(--blue); width: 35px }
+.mast strong { font-size: 21px; letter-spacing: 1px }
+.product { border-left: 1px solid #cfdaea; padding-left: 16px; margin-left: 6px; color: var(--muted) }
+.mode { margin-left: auto; color: #536782; font-size: 13px }
+.mode::before, .state::before, .legend::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; background: var(--color); border-radius: 50%;
+}
+.mode::before { background: var(--blue); margin-right: 8px }
+h1, h2, p { margin: 0 }
+h1 { font-size: 26px; letter-spacing: .5px }
+h2 { font-size: 16px; display: flex; align-items: center; justify-content: space-between }
+small { font-size: 12px; font-weight: 400; color: var(--muted) }
+.intro { justify-content: space-between; margin: 23px 0 20px }
+#period { color: var(--muted); margin-top: 4px; font-size: 13px }
+button, input, a { font: inherit; color: inherit }
+button, #export, .search {
+  border: 1px solid #d8e0eb; border-radius: 8px; background: white; height: 38px; padding: 0 14px;
+  text-decoration: none; gap: 7px; white-space: nowrap;
+}
+button, #export { cursor: pointer; justify-content: center; font-weight: 500 }
+button:hover, #export:hover { color: var(--blue); border-color: var(--blue) }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible, .search:focus-within { outline: 2px solid #6386f7; outline-offset: 2px }
+.primary { background: var(--blue); border-color: var(--blue); color: white }
+.primary:hover { background: #1948ca; color: white }
+button svg, .search svg, a svg, .metric svg:first-child {
+  width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+#metrics, .charts { display: grid; gap: 16px; margin-bottom: 16px }
+#metrics { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.charts { grid-template-columns: 1.45fr 1fr 1fr }
+article, .ledger, #report {
+  min-width: 0; background: white; border: 1px solid var(--line); border-radius: 13px;
+}
+article { padding: 18px 20px }
+.metric { position: relative }
+.metric p { display: flex; align-items: center; color: var(--muted); gap: 7px }
+.metric svg:first-child { color: var(--color) }
+.metric strong { display: block; font-size: 31px; margin: 6px 0 2px; line-height: 1.25; letter-spacing: -.7px; overflow-wrap: anywhere }
+.metric strong small { margin-left: 6px; letter-spacing: 0 }
+.spark { position: absolute; right: 6%; bottom: 19px; width: 31%; max-width: 100px; color: var(--color) }
+#energy { margin-top: 10px }
+#energy svg { display: block; width: 100%; height: 158px; overflow: visible }
+#energy text { fill: var(--muted); font-size: 12px }
+#energy .reading { fill: var(--ink); font-weight: bold }
+#energy rect { fill: var(--blue) }
+#energy rect:hover { fill: #143cac }
+#distribution { display: flex; gap: 6%; height: 168px; align-items: center }
+#distribution svg { width: 46%; max-width: 150px }
+.legend-list { flex: 1 }
+.legend { font-size: 13px; color: var(--muted); padding: 7px 0; gap: 6px }
+.legend b { margin-left: auto; color: var(--ink); font-size: 16px }
+.legend small { width: 44px; text-align: right }
+#ranking { margin-top: 12px; max-height: 158px; overflow-y: auto }
+.rank { display: grid; grid-template-columns: 1fr 1.3fr minmax(44px,auto); align-items: center; gap: 9px; font-size: 13px; min-height: 31px }
+.rank span { overflow-wrap: anywhere }
+.rank svg { width: 100%; height: 8px; background: #ecf1fc; border-radius: 3px; overflow: hidden }
+.rank b { text-align: right }
+#report, #error { margin-bottom: 16px; padding: 14px 20px }
+#report { border-color: #c7d7fb }
+#dismiss { float: right; border: 0; height: 23px; padding: 0 6px; font-size: 21px }
+#result { font-weight: bold; color: #214bc0; margin-right: 24px }
+#issues { display: flex; flex-wrap: wrap; gap: 0 10px; max-height: 145px; overflow-y: auto }
+#issues p, #error { background: #fff3ec; color: #a13d13; border-radius: 5px; overflow-wrap: anywhere }
+#issues p { margin-top: 9px; font-size: 13px; padding: 5px 9px }
+.ledger { margin-bottom: 28px }
+.toolbar { padding: 17px 20px; flex-wrap: wrap; font-size: 13px }
+#filters { display: flex; gap: 2px; background: #f2f5f9; padding: 3px; border-radius: 8px; margin-left: 10px }
+#filters button { background: transparent; border: 0; padding: 0 15px; height: 30px; color: var(--muted); border-radius: 6px }
+#filters button:hover { color: var(--blue) }
+#filters [aria-pressed=true] { color: var(--blue); background: white; box-shadow: 0 1px 4px #173d7720; font-weight: bold }
+.search { margin-left: auto; width: 230px; min-width: 0; color: var(--muted); padding: 0 10px }
+.search input { width: 100%; min-width: 0; outline: none; border: 0; color: var(--ink) }
+.search svg { flex-shrink: 0 }
+table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed }
+th, td { border-block: 1px solid #edf0f5; padding: 10px 20px; overflow-wrap: anywhere }
+th { font-weight: 500; font-size: 13px; background: #f7f9fc; color: var(--muted); padding-block: 9px }
+td:first-child { font-weight: bold }
+tr:hover td { background: #f8faff }
+.energy-card { --color: var(--blue) }
+.normal { --color: var(--normal); --text: #007962; --bg: #e2f8f1 }
+.alert { --color: var(--alert); --text: #b6490d; --bg: #fff0e5 }
+.offline { --color: var(--offline); --text: #50617a; --bg: #edf1f7 }
+.state { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; padding: 3px 10px; font-size: 12px; color: var(--text); background: var(--bg) }
+.state::before { width: 6px; height: 6px }
+.hot { color: #bc4906; font-weight: bold }
+#empty { color: var(--muted); padding: 32px 16px; text-align: center }
+.pager { padding: 14px 20px; font-size: 13px; color: var(--muted) }
+.pager button { height: 30px; padding: 0 10px }
+#total { margin-right: auto }
+@media (max-width: 1070px) {
+  .charts { grid-template-columns: 1fr 1fr }
+  .charts article:first-child { grid-column: 1 / -1 }
+  #distribution { justify-content: center }
+  .legend-list { max-width: 180px }
+  th, td { padding-inline: 10px }
+  .spark { width: 22% }
+}
+@media (max-width: 850px) {
+  #metrics { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .spark { width: 30% }
+  .toolbar h2 { width: 100% }
+  #filters { margin: 0 }
+  .search { flex: 1 }
+}
+@media (max-width: 680px) {
+  .mast { height: 55px }
+  .product { font-size: 12px; margin: 0; padding-left: 9px }
+  .mode { font-size: 11px }
+  .intro { display: block; margin: 16px 0 12px }
+  h1 { font-size: 23px }
+  #period { font-size: 12px }
+  .actions { margin-top: 14px }
+  .actions button { flex: 1; padding: 0 5px; font-size: 13px }
+  .charts, #metrics { gap: 10px; margin-bottom: 10px }
+  .charts { grid-template-columns: minmax(0,1fr) }
+  article, .toolbar, #report { padding: 14px }
+  .metric { padding: 12px; font-size: 13px }
+  .metric strong { font-size: 24px }
+  .metric small { font-size: 11px }
+  .spark { display: none }
+  #filters { width: 100% }
+  #filters button { flex: 1; padding: 0 5px }
+  .search { padding: 0 5px; gap: 2px }
+  .search input { font-size: 12px }
+  #export { padding: 0 8px }
+  table, tbody { display: block }
+  thead { display: none }
+  tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--line); padding: 12px 14px; gap: 6px 12px; align-items: center }
+  td { border: 0; font-size: 13px; padding: 0 }
+  td:nth-child(even) { text-align: right }
+  td:nth-child(3) { color: var(--muted) }
+  td:nth-child(4)::after { content: ' °C' }
+  td:nth-child(5)::after { content: ' kWh' }
+  .pager { padding: 12px; border-top: 1px solid var(--line); gap: 6px }
+}
+@media (max-width: 360px) {
+  .product { display: none }
+  .metric { padding: 9px }
+  .metric strong { font-size: 22px }
+  .search svg { display: none }
+}

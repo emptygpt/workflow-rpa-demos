@@ -1,0 +1,3 @@
+﻿line,device,reason,source
+6,DT-104,站点名称缺失或格式错误,csv
+10,DT-106,用电量不能为负数,csv

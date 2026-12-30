@@ -1,0 +1,222 @@
+{
+  "kpi": {
+    "total": 64,
+    "devices": 8,
+    "stations": 5,
+    "first_day": "2026-12-01",
+    "last_day": "2026-12-08",
+    "kwh": 6982,
+    "offline": 5,
+    "alerts": 11,
+    "alert_rate": 17.2
+  },
+  "status": {
+    "normal": 48,
+    "alert": 11,
+    "offline": 5
+  },
+  "sites": [
+    {
+      "site": "松湖西站",
+      "total": 16,
+      "kwh": 1710,
+      "alerts": 3,
+      "alert_rate": 18.8
+    },
+    {
+      "site": "临港东站",
+      "total": 16,
+      "kwh": 1662,
+      "alerts": 3,
+      "alert_rate": 18.8
+    },
+    {
+      "site": "北岸一站",
+      "total": 16,
+      "kwh": 1633,
+      "alerts": 3,
+      "alert_rate": 18.8
+    },
+    {
+      "site": "青山北站",
+      "total": 8,
+      "kwh": 1023,
+      "alerts": 2,
+      "alert_rate": 25.0
+    },
+    {
+      "site": "南湾二站",
+      "total": 8,
+      "kwh": 954,
+      "alerts": 0,
+      "alert_rate": 0.0
+    }
+  ],
+  "alerts": [
+    {
+      "date": "2026-12-08",
+      "device": "DT-102",
+      "site": "北岸一站",
+      "online": 1,
+      "temp_c": 84,
+      "kwh": 135,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-08",
+      "device": "DT-105",
+      "site": "青山北站",
+      "online": 1,
+      "temp_c": 75,
+      "kwh": 181,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-08",
+      "device": "DT-108",
+      "site": "松湖西站",
+      "online": 1,
+      "temp_c": 82,
+      "kwh": 166,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-07",
+      "device": "DT-102",
+      "site": "北岸一站",
+      "online": 1,
+      "temp_c": 77,
+      "kwh": 105,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-07",
+      "device": "DT-106",
+      "site": "临港东站",
+      "online": 1,
+      "temp_c": 81,
+      "kwh": 132,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-06",
+      "device": "DT-105",
+      "site": "青山北站",
+      "online": 1,
+      "temp_c": 84,
+      "kwh": 179,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-05",
+      "device": "DT-103",
+      "site": "松湖西站",
+      "online": 1,
+      "temp_c": 86,
+      "kwh": 68,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-03",
+      "device": "DT-101",
+      "site": "临港东站",
+      "online": 1,
+      "temp_c": 80,
+      "kwh": 99,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-03",
+      "device": "DT-107",
+      "site": "北岸一站",
+      "online": 1,
+      "temp_c": 86,
+      "kwh": 107,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-02",
+      "device": "DT-106",
+      "site": "临港东站",
+      "online": 1,
+      "temp_c": 77,
+      "kwh": 97,
+      "status": "alert"
+    },
+    {
+      "date": "2026-12-01",
+      "device": "DT-103",
+      "site": "松湖西站",
+      "online": 1,
+      "temp_c": 78,
+      "kwh": 125,
+      "status": "alert"
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-12-01",
+      "total": 8,
+      "kwh": 692,
+      "offline": 1,
+      "alerts": 1,
+      "alert_rate": 12.5
+    },
+    {
+      "date": "2026-12-02",
+      "total": 8,
+      "kwh": 890,
+      "offline": 0,
+      "alerts": 1,
+      "alert_rate": 12.5
+    },
+    {
+      "date": "2026-12-03",
+      "total": 8,
+      "kwh": 656,
+      "offline": 0,
+      "alerts": 2,
+      "alert_rate": 25.0
+    },
+    {
+      "date": "2026-12-04",
+      "total": 8,
+      "kwh": 938,
+      "offline": 1,
+      "alerts": 0,
+      "alert_rate": 0.0
+    },
+    {
+      "date": "2026-12-05",
+      "total": 8,
+      "kwh": 755,
+      "offline": 0,
+      "alerts": 1,
+      "alert_rate": 12.5
+    },
+    {
+      "date": "2026-12-06",
+      "total": 8,
+      "kwh": 1077,
+      "offline": 1,
+      "alerts": 1,
+      "alert_rate": 12.5
+    },
+    {
+      "date": "2026-12-07",
+      "total": 8,
+      "kwh": 885,
+      "offline": 1,
+      "alerts": 2,
+      "alert_rate": 25.0
+    },
+    {
+      "date": "2026-12-08",
+      "total": 8,
+      "kwh": 1089,
+      "offline": 1,
+      "alerts": 3,
+      "alert_rate": 37.5
+    }
+  ]
+}
