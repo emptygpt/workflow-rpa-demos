@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凭证批处理核对表</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf3f1;color:#153c39;font:16px/1.5 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,95%);margin:30px auto}
+header,.summary,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{font-size:29px;margin:0 0 5px}
+header{margin-bottom:22px}
+header span,footer{color:#456661;font-size:15px}
+nav{display:flex;border:1px solid #95b6ac;border-radius:8px;overflow:hidden}
+button{font:inherit;padding:10px 23px;border:0;background:white;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#13544c;color:white}
+button:focus-visible{outline:3px solid #eda200;outline-offset:-4px}
+section{background:white;border-radius:10px;overflow:hidden;box-shadow:0 8px 22px #13433e0c}
+.summary{padding:18px 28px;background:#123f3d;color:white}
+b{font-size:26px;margin-left:6px;vertical-align:middle}
+.summary .verified b{color:#9cf2c9}
+.summary .review b{color:#ffcc87}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap;text-align:left}
+th,td{padding:9px 18px;border-bottom:1px solid #dce8e5}
+th{background:#f9fcfb;color:#456661;font-weight:500}
+tr :is(:nth-child(3),:nth-child(4),:nth-child(6)){text-align:right}
+td:first-child{color:#718682}
+td:nth-child(2){font-weight:600}
+tr.review{background:#fff5df}
+.verified td:nth-child(7){color:#007354}
+.review td:nth-child(n+5){color:#974500;font-weight:600}
+.rejected td:nth-child(n+7){color:#af383b}
+.blocked td:nth-child(7){color:#4a58a1}
+footer{padding:18px 0}
+footer strong{color:#125b4b;font-size:17px}
+@media(max-width:750px){main{margin:14px auto}.summary{padding:10px;display:grid;grid-template-columns:repeat(2,1fr)}b{font-size:20px}th,td{padding:8px}h1{font-size:24px}}
+</style>
+<main>
+<header><div><h1>凭证批处理核对表</h1><span>Ubuntu Linux dry-run　/　模拟执行器　/　{total} 条样本</span></div>
+<nav><button aria-pressed="true">首次运行</button><button aria-pressed="false">同账本重跑</button></nav></header>
+<!-- batches -->
+<footer><strong>同一份 CSV 再跑一次，新增模拟提交 {calls} 次</strong><span>Windows UIA / OCR 接口待接入远程金蝶测试环境</span></footer>
+</main>
+<script>
+const tabs = document.querySelectorAll('button');
+const batches = document.querySelectorAll('section');
+function show(index) {
+  tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === index));
+  batches.forEach((batch, i) => batch.hidden = i !== index);
+}
+tabs.forEach((tab, i) => tab.onclick = () => show(i));
+show(0);
+</script>
+</html>

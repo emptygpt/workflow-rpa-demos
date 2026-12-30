@@ -1,0 +1,9 @@
+[
+  {"session_id":"desk","question":"查一下 SO-1042 的订单状态","expected":"ok"},
+  {"session_id":"desk","question":"这单能退货吗？","expected":"ok"},
+  {"session_id":"desk","question":"查询 SO-9999","expected":"not_found"},
+  {"session_id":"desk","question":"核对 SO-1044","expected":"duplicate"},
+  {"session_id":"new","question":"查一下订单状态","expected":"missing_order"},
+  {"session_id":"new","question":"查 SO-1045","expected":"inconsistent"},
+  {"session_id":"new","question":"查 SO-1043 的物流","expected":"ok"}
+]

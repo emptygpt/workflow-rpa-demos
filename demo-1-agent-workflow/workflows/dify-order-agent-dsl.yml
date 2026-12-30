@@ -1,0 +1,157 @@
+app:
+  description: 根据会话查询订单并展示售后政策
+  icon: 📦
+  icon_background: '#E0F2FE'
+  mode: advanced-chat
+  name: 订单与售后查询
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {enabled: false}
+    opening_statement: '请提供订单号，例如 SO-1042。'
+    retriever_resource: {enabled: true}
+    sensitive_word_avoidance: {enabled: false}
+    speech_to_text: {enabled: false}
+    suggested_questions: []
+    suggested_questions_after_answer: {enabled: false}
+    text_to_speech: {enabled: false}
+  graph:
+    edges:
+      - id: 1700000000000-source-1700000000001-target
+        type: custom
+        source: '1700000000000'
+        target: '1700000000001'
+        sourceHandle: source
+        targetHandle: target
+        data: {sourceType: start, targetType: knowledge-retrieval, isInIteration: false, isInLoop: false}
+      - id: 1700000000001-source-1700000000002-target
+        type: custom
+        source: '1700000000001'
+        target: '1700000000002'
+        sourceHandle: source
+        targetHandle: target
+        data: {sourceType: knowledge-retrieval, targetType: code, isInIteration: false, isInLoop: false}
+      - id: 1700000000002-source-1700000000003-target
+        type: custom
+        source: '1700000000002'
+        target: '1700000000003'
+        sourceHandle: source
+        targetHandle: target
+        data: {sourceType: code, targetType: http-request, isInIteration: false, isInLoop: false}
+      - id: 1700000000003-source-1700000000004-target
+        type: custom
+        source: '1700000000003'
+        target: '1700000000004'
+        sourceHandle: source
+        targetHandle: target
+        data: {sourceType: http-request, targetType: answer, isInIteration: false, isInLoop: false}
+    nodes:
+      - id: '1700000000000'
+        type: custom
+        position: {x: 0, y: 220}
+        positionAbsolute: {x: 0, y: 220}
+        width: 244
+        height: 100
+        sourcePosition: right
+        targetPosition: left
+        data:
+          type: start
+          title: 开始
+          desc: ''
+          selected: false
+          variables: []
+      - id: '1700000000001'
+        type: custom
+        position: {x: 315, y: 220}
+        positionAbsolute: {x: 315, y: 220}
+        width: 244
+        height: 100
+        sourcePosition: right
+        targetPosition: left
+        data:
+          type: knowledge-retrieval
+          title: 检索售后政策
+          desc: ''
+          selected: false
+          query_variable_selector: [sys, query]
+          dataset_ids: []
+          retrieval_mode: multiple
+          multiple_retrieval_config:
+            top_k: 3
+            reranking_enable: false
+            score_threshold: null
+      - id: '1700000000002'
+        type: custom
+        position: {x: 630, y: 220}
+        positionAbsolute: {x: 630, y: 220}
+        width: 244
+        height: 100
+        sourcePosition: right
+        targetPosition: left
+        data:
+          type: code
+          title: 组装查询与引用
+          desc: ''
+          selected: false
+          code_language: python3
+          variables:
+            - {variable: question, value_selector: [sys, query]}
+            - {variable: session, value_selector: [sys, conversation_id]}
+            - {variable: hits, value_selector: ['1700000000001', result]}
+          code: |
+            import json
+            def main(question: str, session: str, hits: list) -> dict:
+                body = json.dumps({'session_id': session, 'question': question}, ensure_ascii=False)
+                excerpt = hits[0].get('content', '')[:200] if hits else '未命中'
+                return {'body': body, 'excerpt': excerpt}
+          outputs:
+            body: {type: string, children: null}
+            excerpt: {type: string, children: null}
+      - id: '1700000000003'
+        type: custom
+        position: {x: 945, y: 220}
+        positionAbsolute: {x: 945, y: 220}
+        width: 244
+        height: 100
+        sourcePosition: right
+        targetPosition: left
+        data:
+          type: http-request
+          title: 查询订单
+          desc: ''
+          selected: false
+          method: post
+          url: http://127.0.0.1:18761/query
+          authorization: {type: no-auth, config: null}
+          headers: 'Content-Type:application/json'
+          params: ''
+          body:
+            type: raw-text
+            data:
+              - {id: input, key: '', type: text, value: '{{#1700000000002.body#}}', file: []}
+          timeout: {connect: 5, read: 10, write: 5}
+          ssl_verify: true
+      - id: '1700000000004'
+        type: custom
+        position: {x: 1260, y: 220}
+        positionAbsolute: {x: 1260, y: 220}
+        width: 244
+        height: 100
+        sourcePosition: right
+        targetPosition: left
+        data:
+          type: answer
+          title: 返回结果
+          desc: ''
+          selected: false
+          answer: |
+            订单工具返回
+            {{#1700000000003.body#}}
+            知识库参考条款
+            {{#1700000000002.excerpt#}}
+    viewport: {x: 40, y: 20, zoom: 0.8}

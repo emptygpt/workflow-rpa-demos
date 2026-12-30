@@ -1,0 +1,687 @@
+{
+  "source": "Local n8n SQLite export (selected fields) + API audit log",
+  "n8n_version": "2.48.6",
+  "timezone": "America/Chicago",
+  "workflow_entity": {
+    "id": "OrderDeskLocal01",
+    "name": "Order desk · 订单校验",
+    "versionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+    "createdAt": "2026-12-30T12:47:23.499-06:00",
+    "matched_fields": [
+      "id",
+      "name",
+      "nodes",
+      "connections",
+      "settings"
+    ],
+    "file_sha256": "2c408c11e030f5725ea1ea60f238f931ca9b91f574f8b994c98f2fa296b29e78"
+  },
+  "executions": [
+    {
+      "id": 1,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T12:48:53.109-06:00",
+      "stoppedAt": "2026-12-30T12:48:53.172-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "查订单 SO-1042"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 1
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 27
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 6
+        },
+        {
+          "name": "Structured Response",
+          "status": "success",
+          "ms": 8
+        }
+      ],
+      "guard_items_true_false": [
+        1,
+        0
+      ],
+      "lastNodeExecuted": "Structured Response",
+      "configured_response_code": 200,
+      "api_audit_time": "2026-12-30T12:48:53.147-06:00",
+      "response": {
+        "order": {
+          "order_id": "SO-1042",
+          "status": "已签收",
+          "quantity": "2",
+          "unit_price": "149.00",
+          "total": "298.00"
+        },
+        "knowledge": {
+          "topic": "订单",
+          "text": "运输中的订单可在物流页查看节点，签收后请核对包裹数量。"
+        },
+        "trace": [
+          {
+            "step": "输入订单",
+            "value": "SO-1042"
+          },
+          {
+            "step": "查询订单表",
+            "value": "orders.csv · 1 条"
+          },
+          {
+            "step": "检索知识库",
+            "value": "订单"
+          },
+          {
+            "step": "校验结果",
+            "value": "ok"
+          }
+        ],
+        "status": "ok",
+        "answer": "SO-1042 已签收，合计 ¥298.00。运输中的订单可在物流页查看节点，签收后请核对包裹数量。",
+        "trace_id": "b0dbf6995ae84f9186def04679800e34",
+        "valid": true
+      }
+    },
+    {
+      "id": 2,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T12:48:53.192-06:00",
+      "stoppedAt": "2026-12-30T12:48:53.212-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "退货呢"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 0
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 5
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 1
+        },
+        {
+          "name": "Structured Response",
+          "status": "success",
+          "ms": 1
+        }
+      ],
+      "guard_items_true_false": [
+        1,
+        0
+      ],
+      "lastNodeExecuted": "Structured Response",
+      "configured_response_code": 200,
+      "api_audit_time": "2026-12-30T12:48:53.208-06:00",
+      "response": {
+        "order": {
+          "order_id": "SO-1042",
+          "status": "已签收",
+          "quantity": "2",
+          "unit_price": "149.00",
+          "total": "298.00"
+        },
+        "knowledge": {
+          "topic": "退货",
+          "text": "签收后 7 天内可从订单页申请退货，请保留原包装和配件。"
+        },
+        "trace": [
+          {
+            "step": "会话记忆",
+            "value": "SO-1042"
+          },
+          {
+            "step": "查询订单表",
+            "value": "orders.csv · 1 条"
+          },
+          {
+            "step": "检索知识库",
+            "value": "退货"
+          },
+          {
+            "step": "校验结果",
+            "value": "ok"
+          }
+        ],
+        "status": "ok",
+        "answer": "SO-1042 已签收，合计 ¥298.00。签收后 7 天内可从订单页申请退货，请保留原包装和配件。",
+        "trace_id": "abb6cd494bf44a5399cf536d4229b3e1",
+        "valid": true
+      }
+    },
+    {
+      "id": 3,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T12:48:53.222-06:00",
+      "stoppedAt": "2026-12-30T12:48:53.237-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "查 SO-1044"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 0
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 4
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 1
+        },
+        {
+          "name": "Review Response",
+          "status": "success",
+          "ms": 2
+        }
+      ],
+      "guard_items_true_false": [
+        0,
+        1
+      ],
+      "lastNodeExecuted": "Review Response",
+      "configured_response_code": 422,
+      "api_audit_time": "2026-12-30T12:48:53.233-06:00",
+      "response": {
+        "order": null,
+        "knowledge": null,
+        "trace": [
+          {
+            "step": "输入订单",
+            "value": "SO-1044"
+          },
+          {
+            "step": "查询订单表",
+            "value": "orders.csv · 2 条"
+          },
+          {
+            "step": "校验结果",
+            "value": "duplicate"
+          }
+        ],
+        "status": "duplicate",
+        "answer": "命中重复订单，已暂停答复，请人工核对。",
+        "trace_id": "4ced5124f8154e05945fdae8b1a5f42a",
+        "valid": false
+      }
+    },
+    {
+      "id": 4,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T12:48:53.254-06:00",
+      "stoppedAt": "2026-12-30T12:48:53.277-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "查询 SO-9999"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 0
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 8
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 1
+        },
+        {
+          "name": "Review Response",
+          "status": "success",
+          "ms": 2
+        }
+      ],
+      "guard_items_true_false": [
+        0,
+        1
+      ],
+      "lastNodeExecuted": "Review Response",
+      "configured_response_code": 422,
+      "api_audit_time": "2026-12-30T12:48:53.271-06:00",
+      "response": {
+        "order": null,
+        "knowledge": null,
+        "trace": [
+          {
+            "step": "输入订单",
+            "value": "SO-9999"
+          },
+          {
+            "step": "查询订单表",
+            "value": "orders.csv · 0 条"
+          },
+          {
+            "step": "校验结果",
+            "value": "not_found"
+          }
+        ],
+        "status": "not_found",
+        "answer": "未找到该订单，请核对订单号或联系人工客服。",
+        "trace_id": "b2cbc04172c9400eb6c94b9be2ad4bd5",
+        "valid": false
+      }
+    },
+    {
+      "id": 5,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T12:48:53.296-06:00",
+      "stoppedAt": "2026-12-30T12:48:53.315-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "查订单"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 0
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 5
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 1
+        },
+        {
+          "name": "Review Response",
+          "status": "success",
+          "ms": 2
+        }
+      ],
+      "guard_items_true_false": [
+        0,
+        1
+      ],
+      "lastNodeExecuted": "Review Response",
+      "configured_response_code": 422,
+      "api_audit_time": "2026-12-30T12:48:53.310-06:00",
+      "response": {
+        "order": null,
+        "knowledge": null,
+        "trace": [
+          {
+            "step": "校验结果",
+            "value": "missing_order"
+          }
+        ],
+        "status": "missing_order",
+        "answer": "请补充订单号，例如 SO-1042。",
+        "trace_id": "2568bb4ad9bd46f58893f31f90dc52b6",
+        "valid": false
+      }
+    },
+    {
+      "id": 6,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T13:05:00.779-06:00",
+      "stoppedAt": "2026-12-30T13:05:00.839-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "查订单 SO-1042"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 1
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 39
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 4
+        },
+        {
+          "name": "Structured Response",
+          "status": "success",
+          "ms": 5
+        }
+      ],
+      "guard_items_true_false": [
+        1,
+        0
+      ],
+      "lastNodeExecuted": "Structured Response",
+      "configured_response_code": 200,
+      "api_audit_time": "2026-12-30T13:05:00.824-06:00",
+      "response": {
+        "order": {
+          "order_id": "SO-1042",
+          "status": "已签收",
+          "quantity": "2",
+          "unit_price": "149.00",
+          "total": "298.00"
+        },
+        "knowledge": {
+          "topic": "订单",
+          "text": "在订单页可查看物流节点和签收记录。"
+        },
+        "trace": [
+          {
+            "step": "输入订单",
+            "value": "SO-1042"
+          },
+          {
+            "step": "查询订单表",
+            "value": "orders.csv · 1 条"
+          },
+          {
+            "step": "检索知识库",
+            "value": "订单"
+          },
+          {
+            "step": "校验结果",
+            "value": "ok"
+          }
+        ],
+        "status": "ok",
+        "answer": "SO-1042 已签收，合计 ¥298.00。在订单页可查看物流节点和签收记录。",
+        "trace_id": "ee0e7518c3a148d19cdd3d932922baad",
+        "valid": true
+      }
+    },
+    {
+      "id": 7,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T13:05:00.852-06:00",
+      "stoppedAt": "2026-12-30T13:05:00.866-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "退货呢"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 1
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 4
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 1
+        },
+        {
+          "name": "Structured Response",
+          "status": "success",
+          "ms": 2
+        }
+      ],
+      "guard_items_true_false": [
+        1,
+        0
+      ],
+      "lastNodeExecuted": "Structured Response",
+      "configured_response_code": 200,
+      "api_audit_time": "2026-12-30T13:05:00.861-06:00",
+      "response": {
+        "order": {
+          "order_id": "SO-1042",
+          "status": "已签收",
+          "quantity": "2",
+          "unit_price": "149.00",
+          "total": "298.00"
+        },
+        "knowledge": {
+          "topic": "退货",
+          "text": "签收后 7 天内可从订单页申请退货，请保留原包装和配件。"
+        },
+        "trace": [
+          {
+            "step": "会话记忆",
+            "value": "SO-1042"
+          },
+          {
+            "step": "查询订单表",
+            "value": "orders.csv · 1 条"
+          },
+          {
+            "step": "检索知识库",
+            "value": "退货"
+          },
+          {
+            "step": "校验结果",
+            "value": "ok"
+          }
+        ],
+        "status": "ok",
+        "answer": "SO-1042 已签收，合计 ¥298.00。签收后 7 天内可从订单页申请退货，请保留原包装和配件。",
+        "trace_id": "4ee03d6e48984bbdb98c8809482e25d5",
+        "valid": true
+      }
+    },
+    {
+      "id": 8,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T13:05:00.876-06:00",
+      "stoppedAt": "2026-12-30T13:05:00.891-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "查 SO-1044"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 0
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 4
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 2
+        },
+        {
+          "name": "Review Response",
+          "status": "success",
+          "ms": 2
+        }
+      ],
+      "guard_items_true_false": [
+        0,
+        1
+      ],
+      "lastNodeExecuted": "Review Response",
+      "configured_response_code": 422,
+      "api_audit_time": "2026-12-30T13:05:00.886-06:00",
+      "response": {
+        "order": null,
+        "knowledge": null,
+        "trace": [
+          {
+            "step": "输入订单",
+            "value": "SO-1044"
+          },
+          {
+            "step": "查询订单表",
+            "value": "orders.csv · 2 条"
+          },
+          {
+            "step": "校验结果",
+            "value": "duplicate"
+          }
+        ],
+        "status": "duplicate",
+        "answer": "命中重复订单，已暂停答复，请人工核对。",
+        "trace_id": "29d44bb9960d4a7cbe2d8a5cd7e245a0",
+        "valid": false
+      }
+    },
+    {
+      "id": 9,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T13:05:00.904-06:00",
+      "stoppedAt": "2026-12-30T13:05:00.920-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "查询 SO-9999"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 0
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 6
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 1
+        },
+        {
+          "name": "Review Response",
+          "status": "success",
+          "ms": 1
+        }
+      ],
+      "guard_items_true_false": [
+        0,
+        1
+      ],
+      "lastNodeExecuted": "Review Response",
+      "configured_response_code": 422,
+      "api_audit_time": "2026-12-30T13:05:00.917-06:00",
+      "response": {
+        "order": null,
+        "knowledge": null,
+        "trace": [
+          {
+            "step": "输入订单",
+            "value": "SO-9999"
+          },
+          {
+            "step": "查询订单表",
+            "value": "orders.csv · 0 条"
+          },
+          {
+            "step": "校验结果",
+            "value": "not_found"
+          }
+        ],
+        "status": "not_found",
+        "answer": "未找到该订单，请核对订单号或联系人工客服。",
+        "trace_id": "ace1b275ab674c00b0200f7d3b30c8d5",
+        "valid": false
+      }
+    },
+    {
+      "id": 10,
+      "workflowVersionId": "818d5929-c587-42eb-b0fc-4ed22d5b0500",
+      "mode": "webhook",
+      "status": "success",
+      "startedAt": "2026-12-30T13:05:00.929-06:00",
+      "stoppedAt": "2026-12-30T13:05:00.938-06:00",
+      "input": {
+        "session_id": "preview",
+        "question": "查订单"
+      },
+      "nodes": [
+        {
+          "name": "Webhook",
+          "status": "success",
+          "ms": 0
+        },
+        {
+          "name": "HTTP Tool Call",
+          "status": "success",
+          "ms": 3
+        },
+        {
+          "name": "Validation Guard",
+          "status": "success",
+          "ms": 0
+        },
+        {
+          "name": "Review Response",
+          "status": "success",
+          "ms": 1
+        }
+      ],
+      "guard_items_true_false": [
+        0,
+        1
+      ],
+      "lastNodeExecuted": "Review Response",
+      "configured_response_code": 422,
+      "api_audit_time": "2026-12-30T13:05:00.936-06:00",
+      "response": {
+        "order": null,
+        "knowledge": null,
+        "trace": [
+          {
+            "step": "校验结果",
+            "value": "missing_order"
+          }
+        ],
+        "status": "missing_order",
+        "answer": "请补充订单号，例如 SO-1042。",
+        "trace_id": "fca77e494ee74f37b94c3a3a42540d5c",
+        "valid": false
+      }
+    }
+  ]
+}

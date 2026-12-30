@@ -1,0 +1,8 @@
+﻿line,number,amount,status,reason,read_number,read_amount
+4,V-1001,1280.00,blocked,duplicate,,
+5,V-1003,,rejected,missing_amount,,
+6,V-1004,19.90,rejected,missing_customer,,
+8,V-1006,94.00,review,amount_mismatch,V-1006,94.01
+9,V-1007,200.00,rejected,invalid_tax_id,,
+11,V-1009,520.00,rejected,business_rejected,,
+12,V-1010,65.80,review,number_mismatch,V-9999,65.80
